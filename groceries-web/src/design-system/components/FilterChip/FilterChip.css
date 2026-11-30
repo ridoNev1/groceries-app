@@ -1,0 +1,8 @@
+.ca-chip { display: inline-flex; align-items: center; height: var(--control-sm); border: 1.5px dashed var(--line-strong); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink-muted); white-space: nowrap; }
+.ca-chip__main { display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 var(--space-3); border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: inherit; cursor: pointer; border-radius: var(--radius-pill); }
+.ca-chip__main:focus-visible, .ca-chip__clear:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ca-chip__value { font-weight: 700; }
+.ca-chip--active { border-style: solid; border-color: var(--primary-soft); background: var(--primary-soft); color: var(--primary-text); }
+.ca-chip--active .ca-chip__main { padding-right: 4px; }
+.ca-chip__clear { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 4px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.ca-chip__clear:hover { background: var(--surface); }

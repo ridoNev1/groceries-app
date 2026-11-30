@@ -1,0 +1,21 @@
+# API produksi di finna-vps (/opt/grocery/app). DB + MinIO dari stack infra (jaringan grocery-infra_default).
+# Dashboard admin = file statis dilayani nginx host dari /opt/grocery/admin.
+name: grocery-app
+
+services:
+  api:
+    build:
+      context: ./src
+      dockerfile: Dockerfile
+    image: grocery-api
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:4000:4000"
+    networks: [infra]
+    mem_limit: 384m
+
+networks:
+  infra:
+    name: grocery-infra_default
+    external: true

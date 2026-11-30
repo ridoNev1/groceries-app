@@ -1,0 +1,8 @@
+.ca-check { display: inline-flex; align-items: center; gap: var(--space-2); cursor: pointer; position: relative; }
+.ca-check__input { position: absolute; opacity: 0; width: 18px; height: 18px; margin: 0; cursor: pointer; }
+.ca-check__box { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--line-strong); background: var(--surface); color: transparent; flex: none; }
+.ca-check__input:checked + .ca-check__box, .ca-check__input:indeterminate + .ca-check__box { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.ca-check__input:focus-visible + .ca-check__box { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ca-check__input:disabled + .ca-check__box { opacity: .5; }
+.ca-check__input:disabled { cursor: not-allowed; }
+.ca-check__label { font-weight: 500; }

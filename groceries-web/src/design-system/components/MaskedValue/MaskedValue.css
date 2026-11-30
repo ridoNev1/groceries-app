@@ -1,0 +1,4 @@
+.ca-masked { display: inline-flex; align-items: center; gap: var(--space-1); }
+.ca-masked__toggle { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink-muted); cursor: pointer; }
+.ca-masked__toggle:hover { background: var(--primary-soft); color: var(--primary-text); }
+.ca-masked__toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

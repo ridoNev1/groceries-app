@@ -1,0 +1,17 @@
+.ca-drawer { position: fixed; z-index: var(--z-overlay); top: 0; right: 0; bottom: 0; width: min(var(--drawer-width), 100vw); background: var(--surface); border-left: 1px solid var(--line); box-shadow: var(--shadow-overlay); display: flex; flex-direction: column; outline: none; }
+.ca-drawer[data-state="open"] { animation: ca-drawer-in .2s ease-out; }
+.ca-drawer__head { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-6) var(--space-6) var(--space-4); border-bottom: 1px solid var(--line); }
+.ca-drawer__titles { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ca-drawer__title { margin: 0; font-size: 18px; line-height: 26px; font-weight: 700; color: var(--ink); }
+.ca-drawer__desc { margin: 0; color: var(--ink-subtle); font-size: 13px; }
+.ca-drawer__body { flex: 1; overflow: auto; padding: var(--space-5) var(--space-6); display: flex; flex-direction: column; gap: var(--space-5); }
+.ca-drawer__foot { display: flex; justify-content: flex-end; gap: var(--space-2); flex-wrap: wrap; padding: var(--space-4) var(--space-6); border-top: 1px solid var(--line); }
+.ca-drawer--left { right: auto; left: 0; border-left: 0; border-right: 1px solid var(--line); }
+.ca-drawer--left[data-state="open"] { animation-name: ca-drawer-in-left; }
+@keyframes ca-drawer-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ca-drawer-in-left { from { transform: translateX(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Daftar detail label–nilai di Drawer */
+.ca-dl { display: grid; grid-template-columns: minmax(120px, 40%) minmax(0, 1fr); gap: var(--space-3) var(--space-4); margin: 0; }
+.ca-dl dt { color: var(--ink-subtle); font-size: 13px; }
+.ca-dl dd { margin: 0; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }

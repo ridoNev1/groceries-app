@@ -1,0 +1,17 @@
+/* Lapisan mengambang bersama: dropdown Select, Combobox, FilterPopover, DatePicker, Menu */
+.ca-pop { z-index: var(--z-popover); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-overlay); color: var(--ink); outline: none; }
+.ca-pop--pad { padding: 6px; }
+.ca-menu { min-width: 200px; }
+.ca-pop[data-state="open"] { animation: ca-pop-in .12s ease-out; }
+@keyframes ca-pop-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* Item daftar bersama */
+.ca-item { display: flex; align-items: center; gap: var(--space-2); min-height: 36px; padding: 0 var(--space-3); border: 0; border-radius: 8px; background: transparent; font: inherit; color: var(--ink); text-align: left; cursor: pointer; white-space: nowrap; outline: none; user-select: none; width: 100%; }
+.ca-item[data-highlighted], .ca-item[data-selected="true"], .ca-item:hover { background: var(--surface-sunken); }
+.ca-item[data-disabled], .ca-item:disabled { color: var(--ink-subtle); cursor: not-allowed; background: transparent; }
+.ca-item[data-state="checked"], .ca-item[aria-selected="true"] { color: var(--primary-text); font-weight: 600; }
+.ca-item__check { margin-left: auto; color: var(--primary); }
+.ca-item__sub { color: var(--ink-subtle); font-size: 12px; font-weight: 500; }
+.ca-item--danger { color: var(--danger); }
+.ca-item--danger[data-highlighted], .ca-item--danger:hover { background: var(--danger-soft); }
+.ca-sep { height: 1px; background: var(--line); margin: 4px 0; }

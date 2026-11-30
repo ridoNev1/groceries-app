@@ -1,0 +1,62 @@
+/* Gaya level aplikasi (di luar komponen design system). Warna hanya dari token. */
+
+.g-muted { color: var(--ink-subtle); }
+.g-link { color: var(--primary-text); font-weight: 600; text-decoration: none; font-size: 13px; white-space: nowrap; }
+.g-link:hover { text-decoration: underline; }
+
+/* ---------- Sidebar ---------- */
+.g-hubcard { display: flex; align-items: center; gap: var(--space-3); padding: 10px var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); color: var(--primary); }
+.g-hubcard__name { font-weight: 700; color: var(--ink); font-size: 13px; }
+.g-hubcard__sub { font-size: 12px; color: var(--ink-subtle); }
+
+/* ---------- Top bar ---------- */
+.g-top { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding-bottom: var(--space-4); border-bottom: 1px solid var(--line); }
+.g-top__title { flex: 1; min-width: 200px; }
+.g-top__eyebrow { font-size: 12px; color: var(--ink-subtle); font-weight: 600; }
+.g-top__date { font-weight: 600; font-size: 13px; padding: 0 var(--space-4); height: var(--control-md); display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); white-space: nowrap; }
+
+.g-cari { position: relative; width: min(360px, 100%); }
+.g-cari .ca-search { width: 100%; }
+.g-cari__panel { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: var(--z-popover); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-overlay); padding: var(--space-2); max-height: 420px; overflow-y: auto; }
+.g-cari__group { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-subtle); padding: var(--space-2) var(--space-2) var(--space-1); }
+.g-cari__item { display: flex; align-items: center; gap: var(--space-3); width: 100%; padding: var(--space-2); border: 0; background: none; border-radius: var(--radius-sm); text-align: left; color: var(--ink); font: inherit; cursor: pointer; }
+.g-cari__item:hover, .g-cari__item:focus-visible { background: var(--surface-sunken); }
+.g-cari__item span { color: var(--ink-muted); }
+.g-cari__item .ca-badge { margin-left: auto; }
+.g-cari__empty { padding: var(--space-3); color: var(--ink-subtle); }
+
+.g-bell { position: relative; }
+.g-bell__btn { position: relative; width: var(--control-md); height: var(--control-md); border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.g-bell__dot { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--danger); box-shadow: 0 0 0 2px var(--surface); }
+.g-bell__panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: var(--z-popover); width: 300px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-overlay); padding: var(--space-2); display: flex; flex-direction: column; }
+.g-bell__item { padding: var(--space-3); border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; }
+.g-bell__item:hover { background: var(--surface-sunken); }
+
+/* ---------- Layout halaman ---------- */
+.g-toolbar { display: flex; align-items: flex-end; gap: var(--space-3); flex-wrap: wrap; }
+.g-toolbar__spacer { flex: 1; }
+.g-grid-2 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.g-grid-2--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .g-grid-2, .g-grid-2--even { grid-template-columns: minmax(0, 1fr); } }
+
+.g-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+.g-list__row { display: flex; align-items: center; gap: var(--space-3); }
+.g-list__row .ca-progress { flex: 1; min-width: 0; }
+
+/* ---------- Badge mode (SRS 5.3) ---------- */
+.g-mode { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.g-mode--instan { background: var(--mode-instan-soft); color: var(--mode-instan-text); }
+.g-mode--sameday { background: var(--mode-sameday-soft); color: var(--mode-sameday-text); }
+.g-mode--jadwal { background: var(--mode-jadwal-soft); color: var(--mode-jadwal-text); }
+.g-mode__extra { font-weight: 600; opacity: .85; }
+
+/* ---------- Foto produk ---------- */
+.g-foto { flex: none; display: inline-grid; place-items: center; object-fit: cover; border-radius: var(--radius-sm); background: var(--surface-sunken); border: 1px solid var(--line); color: var(--ink-subtle); }
+
+/* ---------- Login ---------- */
+.g-login { min-height: 100vh; display: grid; place-items: center; padding: var(--space-5); }
+.g-login__card { width: min(420px, 100%); }
+.g-login__brand { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-6); }
+.g-login__form { display: flex; flex-direction: column; gap: var(--space-4); }
+.g-login__hint { margin-top: var(--space-5) !important; font-size: 12px; color: var(--ink-subtle); }
+.g-login__hint code { font-family: var(--font-mono); color: var(--ink-muted); }

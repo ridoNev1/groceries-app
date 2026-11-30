@@ -1,0 +1,40 @@
+# Infra stateful untuk Toko Online Grocery di finna-vps.
+# Port hanya di 127.0.0.1: akses dari laptop lewat SSH tunnel (lihat README).
+name: grocery-infra
+
+services:
+  mariadb:
+    image: mariadb:11.4
+    restart: unless-stopped
+    env_file: .env
+    command:
+      - --innodb-buffer-pool-size=128M
+      - --max-connections=60
+      - --performance-schema=OFF
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+07:00
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      retries: 10
+
+  minio:
+    # minio/minio sudah tidak dipublish di Docker Hub; pgsty/minio = fork komunitas yang dirawat.
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    restart: unless-stopped
+    env_file: .env
+    command: server /data --console-address :9001
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - minio-data:/data
+
+volumes:
+  mariadb-data:
+  minio-data:

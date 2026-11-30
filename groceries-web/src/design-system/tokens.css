@@ -1,0 +1,286 @@
+/* Design tokens (dari template-ui Collection App), diwarnai ulang hijau grocery untuk Toko Online Grocery.
+   Struktur & nama token tetap; hanya nilai warna yang diganti.
+   Asal: Sumber: docs/design-system/tokens.json.
+   Font dimuat di index.html. Token tambahan (bukan dari paket asli) ditandai "added". */
+
+/* Light theme = default */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg: #F5F8F6;
+  --bg-grid: #E9EFEB;
+  --surface: #FFFFFF;
+  --surface-sunken: #F2F6F3;
+  --line: #E6ECE8;
+  --line-strong: #869489;
+  --ink: #14201A;
+  --ink-muted: #4B5A51;
+  --ink-subtle: #637168;
+  --primary: #0A7F45;
+  --primary-hover: #086B3A;
+  --on-primary: #FFFFFF;
+  --primary-soft: #E3F5EA;
+  --primary-text: #087A41;
+  --accent: #12B76A;
+  --accent-soft: #D6F5E3;
+  --gradient-from: #12B76A;
+  --gradient-to: #0A7F45;
+  --focus: #0A7F45;
+  --neutral-soft: #EEF2EF;
+  --success: #0B6E4F;
+  --success-soft: var(--accent-soft);
+  --warning: #9A4A00;
+  --warning-soft: #FFE6D1;
+  --warning-fill: #FF9F4D;
+  --danger: #C02B3E;
+  --danger-soft: #FDE3E6;
+  --on-danger: #FFFFFF;
+  --kol-1: var(--success);
+  --kol-1-soft: var(--accent-soft);
+  --kol-2: #7A6200;
+  --kol-2-soft: #FBF1CC;
+  --kol-3: var(--warning);
+  --kol-3-soft: var(--warning-soft);
+  --kol-4: var(--danger);
+  --kol-4-soft: var(--danger-soft);
+  --kol-5: #8A1626;
+  --kol-5-soft: #F9D7DC;
+  --tile-pink: #FFD9E0;
+  --tile-pink-fade: #FFF1F3;
+  --tile-pink-icon: #F2A2B2;
+  --tile-mint: #CFF0E0;
+  --tile-mint-fade: #EFFAF5;
+  --tile-mint-icon: #8DD5B4;
+  --tile-blue: #D8E3FF;
+  --tile-blue-fade: #F1F5FF;
+  --tile-blue-icon: #9DB4F2;
+  --tile-peach: #FFE2C9;
+  --tile-peach-fade: #FFF5EB;
+  --tile-peach-icon: #F5BC8A;
+  --tile-violet: #E4DEFF;
+  --tile-violet-fade: #F6F3FF;
+  --tile-violet-icon: #B5A8F3;
+  --shadow-card: 0 1px 2px rgba(27, 27, 47, 0.04), 0 6px 20px rgba(27, 27, 47, 0.04);
+  --shadow-glow: 0 4px 14px rgba(10, 127, 69, 0.30);
+  --shadow-overlay: 0 12px 32px rgba(27, 27, 47, 0.14);
+  /* added: seri chart (validator dataviz: lulus di surface terang) */
+  --chart-cash: #14998A;
+  --chart-transfer: #2F6FEB;
+  /* added: blok gelap & kaca (landing page) */
+  --surface-inverse: #10241A;
+  --on-inverse: #FFFFFF;
+  --on-inverse-muted: #B4CABD;
+  --line-inverse: #2C4637;
+  --glass: rgba(255, 255, 255, 0.72);
+  /* added: warna mode pengiriman (konsisten di semua layar, SRS 5.3) */
+  --mode-instan: #12B76A;
+  --mode-instan-text: #087A41;
+  --mode-instan-soft: #DDF6E8;
+  --mode-sameday: #2F6FEB;
+  --mode-sameday-text: #1D4ED8;
+  --mode-sameday-soft: #E1EBFF;
+  --mode-jadwal: #8A9590;
+  --mode-jadwal-text: #475467;
+  --mode-jadwal-soft: #EDF0EE;
+}
+
+/* Dark theme: explicit toggle */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D1410;
+  --bg-grid: #141D18;
+  --surface: #151E19;
+  --surface-sunken: #1B2620;
+  --line: #26332C;
+  --line-strong: #6A7C71;
+  --ink: #E8F0EB;
+  --ink-muted: #AFC0B5;
+  --ink-subtle: #93A499;
+  --primary: #4ADE80;
+  --primary-hover: #6EE7A0;
+  --on-primary: #062012;
+  --primary-soft: #173524;
+  --primary-text: #6EE7A0;
+  --accent: #34D399;
+  --accent-soft: #12302A;
+  --gradient-from: #34D399;
+  --gradient-to: #4ADE80;
+  --focus: #4ADE80;
+  --neutral-soft: #222D27;
+  --success: #4FD8C6;
+  --success-soft: var(--accent-soft);
+  --warning: #FFB677;
+  --warning-soft: #33220F;
+  --warning-fill: #FFB677;
+  --danger: #FF8A98;
+  --danger-soft: #3A1820;
+  --on-danger: #2A0B10;
+  --kol-1: var(--success);
+  --kol-1-soft: var(--accent-soft);
+  --kol-2: #E6CC5A;
+  --kol-2-soft: #2C2710;
+  --kol-3: var(--warning);
+  --kol-3-soft: var(--warning-soft);
+  --kol-4: var(--danger);
+  --kol-4-soft: var(--danger-soft);
+  --kol-5: #FFB3BD;
+  --kol-5-soft: #4A1621;
+  --tile-pink: #3A1A24;
+  --tile-pink-fade: #20141A;
+  --tile-pink-icon: #7A3A4E;
+  --tile-mint: #143027;
+  --tile-mint-fade: #111E1A;
+  --tile-mint-icon: #2F6E57;
+  --tile-blue: #18244A;
+  --tile-blue-fade: #121A2D;
+  --tile-blue-icon: #3A5598;
+  --tile-peach: #3A2614;
+  --tile-peach-fade: #21190F;
+  --tile-peach-icon: #7A522B;
+  --tile-violet: #272052;
+  --tile-violet-fade: #17142C;
+  --tile-violet-icon: #5248A8;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 4px 14px rgba(74, 222, 128, 0.22);
+  --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.5);
+  /* added: seri chart (validator dataviz: lulus di surface gelap) */
+  --chart-cash: #22A493;
+  --chart-transfer: #6E9BFF;
+  /* added: blok gelap & kaca (landing page) */
+  --surface-inverse: #10241A;
+  --on-inverse: #FFFFFF;
+  --on-inverse-muted: #B4CABD;
+  --line-inverse: #2C4637;
+  --glass: rgba(21, 30, 25, 0.72);
+  /* added: warna mode pengiriman */
+  --mode-instan: #34D399;
+  --mode-instan-text: #6EE7A0;
+  --mode-instan-soft: #133126;
+  --mode-sameday: #6E9BFF;
+  --mode-sameday-text: #93B4FF;
+  --mode-sameday-soft: #18264A;
+  --mode-jadwal: #8C9A92;
+  --mode-jadwal-text: #B4C0B9;
+  --mode-jadwal-soft: #232D28;
+}
+
+/* Dark theme: follow OS unless the user forced light */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0D1410;
+    --bg-grid: #141D18;
+    --surface: #151E19;
+    --surface-sunken: #1B2620;
+    --line: #26332C;
+    --line-strong: #6A7C71;
+    --ink: #E8F0EB;
+    --ink-muted: #AFC0B5;
+    --ink-subtle: #93A499;
+    --primary: #4ADE80;
+    --primary-hover: #6EE7A0;
+    --on-primary: #062012;
+    --primary-soft: #173524;
+    --primary-text: #6EE7A0;
+    --accent: #34D399;
+    --accent-soft: #12302A;
+    --gradient-from: #34D399;
+    --gradient-to: #4ADE80;
+    --focus: #4ADE80;
+    --neutral-soft: #222D27;
+    --success: #4FD8C6;
+    --success-soft: var(--accent-soft);
+    --warning: #FFB677;
+    --warning-soft: #33220F;
+    --warning-fill: #FFB677;
+    --danger: #FF8A98;
+    --danger-soft: #3A1820;
+    --on-danger: #2A0B10;
+    --kol-1: var(--success);
+    --kol-1-soft: var(--accent-soft);
+    --kol-2: #E6CC5A;
+    --kol-2-soft: #2C2710;
+    --kol-3: var(--warning);
+    --kol-3-soft: var(--warning-soft);
+    --kol-4: var(--danger);
+    --kol-4-soft: var(--danger-soft);
+    --kol-5: #FFB3BD;
+    --kol-5-soft: #4A1621;
+    --tile-pink: #3A1A24;
+    --tile-pink-fade: #20141A;
+    --tile-pink-icon: #7A3A4E;
+    --tile-mint: #143027;
+    --tile-mint-fade: #111E1A;
+    --tile-mint-icon: #2F6E57;
+    --tile-blue: #18244A;
+    --tile-blue-fade: #121A2D;
+    --tile-blue-icon: #3A5598;
+    --tile-peach: #3A2614;
+    --tile-peach-fade: #21190F;
+    --tile-peach-icon: #7A522B;
+    --tile-violet: #272052;
+    --tile-violet-fade: #17142C;
+    --tile-violet-icon: #5248A8;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-glow: 0 4px 14px rgba(74, 222, 128, 0.22);
+    --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.5);
+  /* added: seri chart (validator dataviz: lulus di surface gelap) */
+  --chart-cash: #22A493;
+  --chart-transfer: #6E9BFF;
+  /* added: blok gelap & kaca (landing page) */
+  --surface-inverse: #10241A;
+  --on-inverse: #FFFFFF;
+  --on-inverse-muted: #B4CABD;
+  --line-inverse: #2C4637;
+  --glass: rgba(21, 30, 25, 0.72);
+    /* added: warna mode pengiriman */
+    --mode-instan: #34D399;
+    --mode-instan-text: #6EE7A0;
+    --mode-instan-soft: #133126;
+    --mode-sameday: #6E9BFF;
+    --mode-sameday-text: #93B4FF;
+    --mode-sameday-soft: #18264A;
+    --mode-jadwal: #8C9A92;
+    --mode-jadwal-text: #B4C0B9;
+    --mode-jadwal-soft: #232D28;
+  }
+}
+
+/* Non-color tokens */
+:root {
+  --scrim: rgba(15, 15, 26, 0.45); /* added: latar modal/drawer */
+  --shadow-thumb: 0 1px 2px rgba(0, 0, 0, 0.2); /* added: thumb Switch */
+  --drawer-width: 480px; /* added: Drawer */
+  --z-overlay: 50; /* added */
+  --z-popover: 60; /* added */
+  --z-toast: 70; /* added */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+  --control-md: 40px;
+  --control-sm: 32px;
+  --row-height: 48px;
+  --sidebar-width: 260px;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-display: "Outfit", var(--font-sans); /* added: judul besar landing page */
+}
+
+/* Type styles */
+.text-greeting { font-family: var(--font-sans); font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em; }
+.text-page-title { font-family: var(--font-sans); font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.015em; }
+.text-card-title { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 700; }
+.text-body { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; }
+.text-body-strong { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 600; }
+.text-caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
+.text-badge { font-family: var(--font-sans); font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.text-kpi { font-family: var(--font-sans); font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; }
+.text-code { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 400; }

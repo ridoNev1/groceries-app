@@ -1,0 +1,9 @@
+.ca-kol { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px 0 3px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.ca-kol--compact { padding-right: 3px; }
+.ca-kol__num { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; font-weight: 800; font-size: 11px; font-variant-numeric: tabular-nums; background: var(--surface); }
+.ca-kol--1 { background: var(--kol-1-soft); color: var(--kol-1); }
+.ca-kol--2 { background: var(--kol-2-soft); color: var(--kol-2); }
+.ca-kol--3 { background: var(--kol-3-soft); color: var(--kol-3); }
+.ca-kol--4 { background: var(--kol-4-soft); color: var(--kol-4); }
+.ca-kol--5 { background: var(--kol-5-soft); color: var(--kol-5); }
+.ca-kol--x { background: var(--neutral-soft); color: var(--ink-muted); }

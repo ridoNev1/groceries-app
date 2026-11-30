@@ -1,0 +1,4 @@
+.ca-area { font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--radius-md); padding: 10px var(--space-4); resize: vertical; min-height: 84px; }
+.ca-area:focus-visible { outline: 3px solid var(--primary-soft); outline-offset: 0; border-color: var(--primary); }
+.ca-area::placeholder { color: var(--ink-subtle); }
+.ca-field--error .ca-area { border-color: var(--danger); }

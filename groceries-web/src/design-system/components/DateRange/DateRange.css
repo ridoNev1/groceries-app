@@ -1,0 +1,25 @@
+.ca-daterange { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-md); padding: 0 var(--space-4) 0 var(--space-3); border: 1.5px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.ca-daterange:hover { border-color: var(--line-strong); }
+.ca-daterange:focus-visible, .ca-daterange[data-state="open"], .ca-daterange:focus-within { border-color: var(--primary); outline: 3px solid var(--primary-soft); outline-offset: 0; }
+.ca-daterange__icon { color: var(--primary); }
+.ca-daterange__sep { color: var(--ink-subtle); }
+.ca-daterange__placeholder { color: var(--ink-subtle); font-weight: 500; }
+
+/* fallback native (mobile) */
+.ca-daterange--native { cursor: default; padding-right: var(--space-3); }
+.ca-daterange__input { border: 0; background: transparent; font: inherit; font-weight: 600; font-size: 13px; color: var(--ink); padding: 0 2px; min-width: 0; }
+.ca-daterange__input:focus-visible { outline: none; text-decoration: underline; }
+
+/* panel */
+.ca-drpanel { display: flex; padding: 0; }
+.ca-drpanel__presets { display: flex; flex-direction: column; gap: 2px; padding: var(--space-3) 6px; border-right: 1px solid var(--line); min-width: 160px; }
+.ca-drpanel__presets .ca-item { font-size: 13px; font-weight: 600; }
+.ca-drpanel__presets .ca-item[aria-pressed="true"] { background: var(--primary-soft); color: var(--primary-text); }
+.ca-drpanel__main { display: flex; flex-direction: column; }
+.ca-drpanel__foot { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3); border-top: 1px solid var(--line); }
+.ca-drpanel__summary { margin-right: auto; font-size: 13px; color: var(--ink-muted); }
+.ca-drpanel__summary strong { color: var(--ink); }
+@media (max-width: 767px) {
+  .ca-drpanel { flex-direction: column; }
+  .ca-drpanel__presets { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--line); }
+}

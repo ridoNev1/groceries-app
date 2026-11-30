@@ -1,0 +1,13 @@
+.ca-chart { width: 100%; min-width: 0; margin: 0; }
+.ca-chart .recharts-surface:focus, .ca-chart .recharts-wrapper:focus { outline: none; }
+.ca-chart__legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin: 0 0 var(--space-3); padding: 0; list-style: none; font-size: 12px; color: var(--ink-muted); }
+.ca-chart__legend li { display: inline-flex; align-items: center; gap: 6px; }
+.ca-chart__legend strong { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ca-chart__swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; }
+
+.ca-chart-tip { min-width: 200px; padding: var(--space-3) var(--space-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-overlay); font-size: 12px; }
+.ca-chart-tip__title { margin: 0 0 6px; font-weight: 700; color: var(--ink); font-size: 13px; }
+.ca-chart-tip__row { display: flex; align-items: center; gap: 6px; color: var(--ink-muted); line-height: 20px; }
+.ca-chart-tip__row .ca-money { margin-left: auto; color: var(--ink); font-weight: 700; padding-left: var(--space-4); }
+.ca-chart-tip__total { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; color: var(--ink); font-weight: 600; }
+.ca-chart-tip__val { margin-left: auto; color: var(--ink); font-weight: 700; padding-left: var(--space-4); font-variant-numeric: tabular-nums; }

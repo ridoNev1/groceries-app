@@ -1,0 +1,498 @@
+// Skema mengikuti ERD SRS 6.6 (06a–06f). Nama tabel/kolom snake_case seperti ERD,
+// nama di kode camelCase. Uang dalam rupiah bulat (int).
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Mode {
+  INSTAN
+  SAMEDAY
+  JADWAL
+}
+
+enum StatusProduk {
+  AKTIF
+  DRAFT
+}
+
+enum StatusOrder {
+  MENUNGGU_PEMBAYARAN
+  KEDALUWARSA
+  LUNAS
+  DIBATALKAN
+}
+
+enum StatusPengiriman {
+  MENUNGGU_PEMBAYARAN // internal: belum Lunas, belum tampil di papan (BR-25)
+  BARU
+  DIJADWALKAN
+  DIKEMAS
+  SIAP_DIAMBIL
+  DIANTAR
+  SELESAI
+  DIBATALKAN
+}
+
+enum Pembatal {
+  PELANGGAN
+  ADMIN
+  SISTEM
+}
+
+enum MetodeBayar {
+  QRIS
+  EWALLET
+  VIRTUAL_ACCOUNT
+}
+
+enum StatusBayar {
+  MENUNGGU
+  LUNAS
+  KEDALUWARSA
+  DIKEMBALIKAN
+}
+
+enum TipeVoucher {
+  POTONGAN
+  PERSEN
+}
+
+// Disimpan hanya DRAFT/TERBIT; Terjadwal/Aktif/Berakhir dihitung dari periode & kuota (BR-34).
+enum StatusVoucher {
+  DRAFT
+  TERBIT
+}
+
+enum StatusKurir {
+  TERSEDIA
+  SEDANG_ANTAR
+  NONAKTIF
+}
+
+enum AlasanMutasi {
+  ORDER
+  BATAL
+  MANUAL
+}
+
+// ---------- Katalog (06a) ----------
+
+model Hub {
+  id        Int         @id @default(autoincrement())
+  nama      String      @db.VarChar(100)
+  alamat    String      @db.Text
+  jamBuka   String      @default("07:00") @map("jam_buka") @db.VarChar(5)
+  jamTutup  String      @default("22:00") @map("jam_tutup") @db.VarChar(5)
+  kecamatan Kecamatan[]
+  stok      StokHub[]
+  admin     Admin[]
+  kurir     Kurir[]
+  slot      SlotJadwal[]
+  order     Order[]
+  mutasi    MutasiStok[]
+
+  @@map("hub")
+}
+
+model Kecamatan {
+  id     Int      @id @default(autoincrement())
+  hubId  Int      @map("hub_id")
+  nama   String   @unique @db.VarChar(100)
+  hub    Hub      @relation(fields: [hubId], references: [id])
+  alamat Alamat[]
+
+  @@map("kecamatan")
+}
+
+model Kategori {
+  id              Int      @id @default(autoincrement())
+  nama            String   @unique @db.VarChar(100)
+  ikon            String   @db.VarChar(255)
+  urutanPrioritas Int      @map("urutan_prioritas")
+  produk          Produk[]
+
+  @@map("kategori")
+}
+
+model Produk {
+  id             Int           @id @default(autoincrement())
+  kategoriId     Int           @map("kategori_id")
+  sku            String        @unique @db.VarChar(50)
+  nama           String        @db.VarChar(150)
+  deskripsi      String        @default("") @db.Text
+  berat          String        @default("") @db.VarChar(50)
+  foto           Json          @default("[]") // string[] URL, 1–5 (FA-04)
+  harga          Int
+  hargaCoret     Int?          @map("harga_coret")
+  isBesarBeku    Boolean       @default(false) @map("is_besar_beku")
+  minStok        Int           @default(5) @map("min_stok")
+  modeInstan     Boolean       @default(false) @map("mode_instan")
+  modeSameday    Boolean       @default(false) @map("mode_sameday")
+  modeJadwal     Boolean       @default(false) @map("mode_jadwal")
+  isFlashSale    Boolean       @default(false) @map("is_flash_sale")
+  hargaFlashSale Int?          @map("harga_flash_sale")
+  status         StatusProduk  @default(DRAFT)
+  createdAt      DateTime      @default(now()) @map("created_at")
+  kategori       Kategori      @relation(fields: [kategoriId], references: [id])
+  stok           StokHub[]
+  logMode        LogModeProduk[]
+  mutasi         MutasiStok[]
+  itemKeranjang  ItemKeranjang[]
+  itemOrder      ItemOrder[]
+
+  @@map("produk")
+}
+
+model StokHub {
+  produkId  Int    @map("produk_id")
+  hubId     Int    @map("hub_id")
+  stok      Int    @default(0)
+  reservasi Int    @default(0)
+  produk    Produk @relation(fields: [produkId], references: [id])
+  hub       Hub    @relation(fields: [hubId], references: [id])
+
+  @@id([produkId, hubId])
+  @@map("stok_hub")
+}
+
+// ---------- Stok & admin (06b) ----------
+
+model MutasiStok {
+  id       Int          @id @default(autoincrement())
+  produkId Int          @map("produk_id")
+  hubId    Int          @map("hub_id")
+  jumlah   Int
+  alasan   AlasanMutasi
+  catatan  String       @default("") @db.VarChar(255)
+  adminId  Int?         @map("admin_id")
+  orderId  String?      @map("order_id") @db.VarChar(20)
+  waktu    DateTime     @default(now())
+  produk   Produk       @relation(fields: [produkId], references: [id])
+  hub      Hub          @relation(fields: [hubId], references: [id])
+  admin    Admin?       @relation(fields: [adminId], references: [id])
+
+  @@index([produkId, hubId, waktu])
+  @@map("mutasi_stok")
+}
+
+model LogModeProduk {
+  id        Int      @id @default(autoincrement())
+  produkId  Int      @map("produk_id")
+  adminId   Int      @map("admin_id")
+  mode      Mode
+  nilaiLama Boolean  @map("nilai_lama")
+  nilaiBaru Boolean  @map("nilai_baru")
+  waktu     DateTime @default(now())
+  produk    Produk   @relation(fields: [produkId], references: [id])
+  admin     Admin    @relation(fields: [adminId], references: [id])
+
+  @@map("log_mode_produk")
+}
+
+model Admin {
+  id           Int             @id @default(autoincrement())
+  hubId        Int?            @map("hub_id") // null = admin pusat, semua hub
+  nama         String          @db.VarChar(100)
+  email        String          @unique @db.VarChar(150)
+  passwordHash String          @map("password_hash") @db.VarChar(255)
+  hub          Hub?            @relation(fields: [hubId], references: [id])
+  logMode      LogModeProduk[]
+  mutasi       MutasiStok[]
+  riwayat      RiwayatStatus[]
+
+  @@map("admin")
+}
+
+// ---------- Pelanggan (06c) ----------
+
+model Pelanggan {
+  id        Int                @id @default(autoincrement())
+  nama      String             @db.VarChar(100)
+  noHp      String             @unique @map("no_hp") @db.VarChar(20)
+  email     String?            @db.VarChar(150)
+  createdAt DateTime           @default(now()) @map("created_at")
+  alamat    Alamat[]
+  keranjang Keranjang?
+  order     Order[]
+  voucher   PemakaianVoucher[]
+
+  @@map("pelanggan")
+}
+
+model Otp {
+  noHp        String   @id @map("no_hp") @db.VarChar(20)
+  kodeHash    String   @map("kode_hash") @db.VarChar(255)
+  kedaluwarsa DateTime
+  percobaan   Int      @default(0)
+
+  @@map("otp")
+}
+
+model Alamat {
+  id            Int        @id @default(autoincrement())
+  pelangganId   Int        @map("pelanggan_id")
+  kecamatanId   Int        @map("kecamatan_id")
+  label         String     @db.VarChar(50)
+  alamatLengkap String     @map("alamat_lengkap") @db.Text
+  namaPenerima  String     @map("nama_penerima") @db.VarChar(100)
+  noHp          String     @map("no_hp") @db.VarChar(20)
+  patokan       String?    @db.VarChar(255)
+  isUtama       Boolean    @default(false) @map("is_utama")
+  dihapus       Boolean    @default(false) // soft delete: order lama tetap menunjuk alamatnya
+  pelanggan     Pelanggan  @relation(fields: [pelangganId], references: [id])
+  kecamatan     Kecamatan  @relation(fields: [kecamatanId], references: [id])
+  keranjang     Keranjang[]
+  order         Order[]
+
+  @@map("alamat")
+}
+
+model Keranjang {
+  id          Int             @id @default(autoincrement())
+  pelangganId Int             @unique @map("pelanggan_id")
+  alamatId    Int?            @map("alamat_id")
+  voucherId   Int?            @map("voucher_id")
+  pelanggan   Pelanggan       @relation(fields: [pelangganId], references: [id])
+  alamat      Alamat?         @relation(fields: [alamatId], references: [id])
+  voucher     Voucher?        @relation(fields: [voucherId], references: [id])
+  item        ItemKeranjang[]
+
+  @@map("keranjang")
+}
+
+model ItemKeranjang {
+  keranjangId Int       @map("keranjang_id")
+  produkId    Int       @map("produk_id")
+  mode        Mode
+  jumlah      Int
+  createdAt   DateTime  @default(now()) @map("created_at")
+  keranjang   Keranjang @relation(fields: [keranjangId], references: [id], onDelete: Cascade)
+  produk      Produk    @relation(fields: [produkId], references: [id])
+
+  @@id([keranjangId, produkId, mode])
+  @@map("item_keranjang")
+}
+
+model Faq {
+  id         Int    @id @default(autoincrement())
+  pertanyaan String @db.VarChar(255)
+  jawaban    String @db.Text
+  urutan     Int
+
+  @@map("faq")
+}
+
+// ---------- Order (06d) ----------
+
+// Penghitung nomor #ORD berurutan.
+model OrderSeq {
+  id Int @id @default(autoincrement())
+
+  @@map("order_seq")
+}
+
+model Order {
+  id             String            @id @db.VarChar(20) // ORD-24901
+  pelangganId    Int               @map("pelanggan_id")
+  alamatId       Int               @map("alamat_id")
+  hubId          Int               @map("hub_id")
+  subtotal       Int // setelah harga diskon/flash sale, sebelum voucher (BR-37)
+  totalDiskon    Int               @map("total_diskon") // diskon produk + voucher
+  potonganVoucher Int              @default(0) @map("potongan_voucher")
+  totalOngkir    Int               @map("total_ongkir")
+  ongkirDigratiskan Int            @default(0) @map("ongkir_digratiskan")
+  totalBayar     Int               @map("total_bayar")
+  voucherId      Int?              @map("voucher_id")
+  catatanKurir   String            @default("") @map("catatan_kurir") @db.Text
+  status         StatusOrder       @default(MENUNGGU_PEMBAYARAN)
+  alasanBatal    String?           @map("alasan_batal") @db.VarChar(255)
+  dibatalkanOleh Pembatal?         @map("dibatalkan_oleh")
+  createdAt      DateTime          @default(now()) @map("created_at")
+  lunasAt        DateTime?         @map("lunas_at")
+  pelanggan      Pelanggan         @relation(fields: [pelangganId], references: [id])
+  alamat         Alamat            @relation(fields: [alamatId], references: [id])
+  hub            Hub               @relation(fields: [hubId], references: [id])
+  voucher        Voucher?          @relation(fields: [voucherId], references: [id])
+  pengiriman     Pengiriman[]
+  pembayaran     Pembayaran?
+  pemakaian      PemakaianVoucher?
+  ulasan         Ulasan?
+
+  @@index([hubId, createdAt])
+  @@index([pelangganId, createdAt])
+  @@map("orders")
+}
+
+model Pengiriman {
+  id         Int              @id @default(autoincrement())
+  orderId    String           @map("order_id") @db.VarChar(20)
+  noUrut     Int              @map("no_urut")
+  mode       Mode
+  status     StatusPengiriman @default(MENUNGGU_PEMBAYARAN)
+  eta        DateTime? // Instan: lunas+30 mnt; Same-day: batch+3 jam; Jadwal: akhir slot
+  slotId     Int?             @map("slot_id")
+  batch      String?          @db.VarChar(5) // "12:00" | "15:00" | "18:00" (Same-day)
+  ongkir     Int
+  kurirId    Int?             @map("kurir_id")
+  selesaiAt  DateTime?        @map("selesai_at")
+  order      Order            @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  slot       SlotJadwal?      @relation(fields: [slotId], references: [id])
+  kurir      Kurir?           @relation(fields: [kurirId], references: [id])
+  item       ItemOrder[]
+  riwayat    RiwayatStatus[]
+  rating     RatingKurir?
+
+  @@index([status])
+  @@map("pengiriman")
+}
+
+model ItemOrder {
+  id           Int        @id @default(autoincrement())
+  pengirimanId Int        @map("pengiriman_id")
+  produkId     Int        @map("produk_id")
+  jumlah       Int
+  hargaNormal  Int        @map("harga_normal")
+  hargaJual    Int        @map("harga_jual")
+  pengiriman   Pengiriman @relation(fields: [pengirimanId], references: [id], onDelete: Cascade)
+  produk       Produk     @relation(fields: [produkId], references: [id])
+
+  @@map("item_order")
+}
+
+model RiwayatStatus {
+  id           Int              @id @default(autoincrement())
+  pengirimanId Int              @map("pengiriman_id")
+  status       StatusPengiriman
+  waktu        DateTime         @default(now())
+  adminId      Int?             @map("admin_id")
+  pengiriman   Pengiriman       @relation(fields: [pengirimanId], references: [id], onDelete: Cascade)
+  admin        Admin?           @relation(fields: [adminId], references: [id])
+
+  @@map("riwayat_status")
+}
+
+model SlotJadwal {
+  id         Int          @id @default(autoincrement())
+  hubId      Int          @map("hub_id")
+  tanggal    DateTime     @db.Date
+  jamMulai   String       @map("jam_mulai") @db.VarChar(5)
+  jamSelesai String       @map("jam_selesai") @db.VarChar(5)
+  kuota      Int          @default(20)
+  terisi     Int          @default(0)
+  hub        Hub          @relation(fields: [hubId], references: [id])
+  pengiriman Pengiriman[]
+
+  @@unique([hubId, tanggal, jamMulai])
+  @@map("slot_jadwal")
+}
+
+// ---------- Kurir & ulasan (06e) ----------
+
+model Kurir {
+  id         Int           @id @default(autoincrement())
+  hubId      Int           @map("hub_id")
+  nama       String        @db.VarChar(100)
+  noHp       String        @map("no_hp") @db.VarChar(20)
+  kendaraan  String        @db.VarChar(50)
+  plat       String        @db.VarChar(20)
+  status     StatusKurir   @default(TERSEDIA)
+  hub        Hub           @relation(fields: [hubId], references: [id])
+  pengiriman Pengiriman[]
+  rating     RatingKurir[]
+
+  @@map("kurir")
+}
+
+model Ulasan {
+  id            Int           @id @default(autoincrement())
+  orderId       String        @unique @map("order_id") @db.VarChar(20)
+  ratingPesanan Int           @map("rating_pesanan") @db.TinyInt
+  komentar      String?       @db.VarChar(300)
+  createdAt     DateTime      @default(now()) @map("created_at")
+  order         Order         @relation(fields: [orderId], references: [id])
+  ratingKurir   RatingKurir[]
+
+  @@map("ulasan")
+}
+
+model RatingKurir {
+  ulasanId     Int        @map("ulasan_id")
+  pengirimanId Int        @unique @map("pengiriman_id")
+  kurirId      Int        @map("kurir_id")
+  rating       Int        @db.TinyInt
+  ulasan       Ulasan     @relation(fields: [ulasanId], references: [id])
+  pengiriman   Pengiriman @relation(fields: [pengirimanId], references: [id])
+  kurir        Kurir      @relation(fields: [kurirId], references: [id])
+
+  @@id([ulasanId, pengirimanId])
+  @@map("rating_kurir")
+}
+
+// ---------- Pembayaran & promo (06f) ----------
+
+model Pembayaran {
+  id          Int         @id @default(autoincrement())
+  orderId     String      @unique @map("order_id") @db.VarChar(20)
+  metode      MetodeBayar
+  jumlah      Int
+  status      StatusBayar @default(MENUNGGU)
+  refSimulasi String      @unique @map("ref_simulasi") @db.VarChar(30)
+  batasBayar  DateTime    @map("batas_bayar")
+  dibayarAt   DateTime?   @map("dibayar_at")
+  order       Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([status, batasBayar])
+  @@map("pembayaran")
+}
+
+model Voucher {
+  id                 Int                @id @default(autoincrement())
+  nama               String             @db.VarChar(100)
+  kode               String             @unique @db.VarChar(30)
+  tipe               TipeVoucher
+  nilai              Int // rupiah untuk POTONGAN, persen untuk PERSEN
+  maksPotongan       Int?               @map("maks_potongan")
+  minBelanja         Int                @default(0) @map("min_belanja")
+  kuota              Int
+  terpakai           Int                @default(0)
+  modeBerlaku        Json               @map("mode_berlaku") // Mode[]
+  khususPenggunaBaru Boolean            @default(false) @map("khusus_pengguna_baru")
+  mulai              DateTime
+  berakhir           DateTime
+  status             StatusVoucher      @default(DRAFT)
+  createdAt          DateTime           @default(now()) @map("created_at")
+  pemakaian          PemakaianVoucher[]
+  order              Order[]
+  keranjang          Keranjang[]
+
+  @@map("voucher")
+}
+
+model PemakaianVoucher {
+  id            Int       @id @default(autoincrement())
+  voucherId     Int       @map("voucher_id")
+  orderId       String    @unique @map("order_id") @db.VarChar(20)
+  pelangganId   Int       @map("pelanggan_id")
+  nilaiPotongan Int       @map("nilai_potongan")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  voucher       Voucher   @relation(fields: [voucherId], references: [id])
+  order         Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  pelanggan     Pelanggan @relation(fields: [pelangganId], references: [id])
+
+  @@map("pemakaian_voucher")
+}
+
+model SesiFlashSale {
+  id       Int      @id @default(autoincrement())
+  mulai    DateTime
+  berakhir DateTime
+
+  @@map("sesi_flash_sale")
+}

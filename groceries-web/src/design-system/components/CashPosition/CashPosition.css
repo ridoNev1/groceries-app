@@ -1,0 +1,14 @@
+.ca-cash { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ca-cash__head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.ca-cash__title { font-size: 13px; color: var(--ink-muted); }
+.ca-cash__title .ca-money { color: var(--ink); font-weight: 700; }
+.ca-cash__bar { display: flex; height: 8px; border-radius: var(--radius-pill); overflow: hidden; background: var(--surface-sunken); gap: 3px; }
+.ca-cash__seg { display: block; height: 100%; border-radius: var(--radius-pill); }
+.ca-cash__seg--verified { background: var(--accent); }
+.ca-cash__seg--submitted { background: var(--primary); }
+.ca-cash__seg--onhand { background: repeating-linear-gradient(135deg, var(--warning-fill) 0 4px, var(--warning-soft) 4px 7px); }
+.ca-cash__legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin: 0; font-size: 12px; }
+.ca-cash__legend div { display: flex; gap: 6px; align-items: center; }
+.ca-cash__legend dt { display: flex; align-items: center; gap: 6px; color: var(--ink-subtle); }
+.ca-cash__legend dd { margin: 0; font-weight: 700; }
+.ca-cash__key { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }

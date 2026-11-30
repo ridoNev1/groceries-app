@@ -1,0 +1,7 @@
+.ca-bulk { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: 10px var(--space-3) 10px var(--space-5); border-radius: var(--radius-pill); background: var(--ink); color: var(--surface); box-shadow: var(--shadow-overlay); }
+.ca-bulk__count strong { font-variant-numeric: tabular-nums; }
+.ca-bulk__sum { color: var(--surface); opacity: .8; font-size: 13px; }
+.ca-bulk__actions { display: flex; gap: var(--space-2); margin-left: auto; flex-wrap: wrap; }
+.ca-bulk .ca-btn { border-color: transparent; }
+.ca-bulk__clear { border: 0; background: transparent; color: var(--surface); font: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 0 var(--space-2); }
+.ca-bulk__clear:focus-visible { outline: 2px solid var(--surface); outline-offset: 2px; border-radius: 4px; }

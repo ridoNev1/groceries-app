@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.zip
+*.log
+groceries-be/src/generated/
+Sariraya-project/
+Paket-Final-Toko-Online-Grocery/
+.claude/

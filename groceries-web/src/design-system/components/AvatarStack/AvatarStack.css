@@ -1,0 +1,8 @@
+.ca-avatars { display: inline-flex; align-items: center; }
+.ca-avatar { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: var(--radius-pill); border: 2px solid var(--surface); font-size: 11px; font-weight: 800; margin-left: -8px; }
+.ca-avatar:first-child { margin-left: 0; }
+.ca-avatar--a { background: var(--primary-soft); color: var(--primary-text); }
+.ca-avatar--b { background: var(--accent-soft); color: var(--success); }
+.ca-avatar--c { background: var(--warning-soft); color: var(--warning); }
+.ca-avatar--d { background: var(--danger-soft); color: var(--danger); }
+.ca-avatar--more { background: var(--primary); color: var(--on-primary); }

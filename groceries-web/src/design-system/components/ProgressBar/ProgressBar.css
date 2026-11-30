@@ -1,0 +1,11 @@
+.ca-progress { display: grid; grid-template-columns: minmax(0, 1fr) minmax(80px, 120px) 48px; align-items: center; gap: var(--space-4); }
+.ca-progress--bare { grid-template-columns: minmax(0, 1fr) 48px; }
+.ca-progress__text { display: flex; flex-direction: column; min-width: 0; }
+.ca-progress__label { font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ca-progress__caption { font-size: 12px; line-height: 16px; color: var(--ink-subtle); }
+.ca-progress__track { height: 6px; border-radius: var(--radius-pill); background: var(--surface-sunken); overflow: hidden; }
+.ca-progress__fill { display: block; height: 100%; border-radius: var(--radius-pill); }
+.ca-progress__fill--accent { background: var(--accent); }
+.ca-progress__fill--warning { background: var(--warning-fill); }
+.ca-progress__fill--primary { background: var(--primary); }
+.ca-progress__value { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
