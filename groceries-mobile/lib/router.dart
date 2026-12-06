@@ -28,48 +28,78 @@ String? arahkan(Sesi sesi, String lokasi, {bool pertama = false}) {
   return null;
 }
 
-GoRouter buatRouter(Sesi sesi) => GoRouter(
-      initialLocation: '/home',
-      refreshListenable: sesi,
-      redirect: (c, s) => arahkan(sesi, s.matchedLocation, pertama: s.uri.queryParameters['pertama'] == '1'),
-      routes: [
-        GoRoute(path: '/masuk', builder: (c, s) => const MasukScreen()),
-        StatefulShellRoute.indexedStack(
-          builder: (c, s, shell) => ShellTab(shell: shell),
-          branches: [
-            for (final (path, layar) in [
-              ('/home', const HomeScreen()),
-              ('/promo', const PromoScreen()),
-              ('/keranjang', const KeranjangScreen()),
-              ('/order', const OrderListScreen()),
-              ('/profil', const ProfilScreen()),
-            ])
-              StatefulShellBranch(routes: [GoRoute(path: path, builder: (c, s) => layar)]),
-          ],
-        ),
-        GoRoute(
-          path: '/katalog',
-          builder: (c, s) {
-            final q = s.uri.queryParameters;
-            return KatalogScreen(
-              mode: q['mode'] == null ? null : Mode.dari(q['mode']!),
-              kategoriId: int.tryParse(q['kategoriId'] ?? ''),
-              q: q['q'],
-            );
-          },
-        ),
-        GoRoute(path: '/produk/:id', builder: (c, s) => ProdukScreen(id: int.parse(s.pathParameters['id']!))),
-        GoRoute(path: '/voucher', builder: (c, s) => const VoucherScreen()),
-        GoRoute(path: '/checkout', builder: (c, s) => const CheckoutScreen()),
-        GoRoute(path: '/bayar/:orderId', builder: (c, s) => BayarScreen(orderId: s.pathParameters['orderId']!)),
-        GoRoute(path: '/order/:id', builder: (c, s) => OrderDetailScreen(id: s.pathParameters['id']!)),
-        GoRoute(path: '/ulasan/:orderId', builder: (c, s) => UlasanScreen(orderId: s.pathParameters['orderId']!)),
-        GoRoute(path: '/alamat', builder: (c, s) => const AlamatListScreen()),
-        GoRoute(path: '/alamat/baru', builder: (c, s) => AlamatFormScreen(pertama: s.uri.queryParameters['pertama'] == '1')),
-        GoRoute(path: '/alamat/:id', builder: (c, s) => AlamatFormScreen(id: int.parse(s.pathParameters['id']!))),
-        GoRoute(path: '/faq', builder: (c, s) => const FaqScreen()),
-      ],
-    );
+GoRouter buatRouter(Sesi sesi) {
+  final root = GlobalKey<NavigatorState>();
+  return GoRouter(
+    navigatorKey: root,
+    initialLocation: '/home',
+    refreshListenable: sesi,
+    redirect: (c, s) => arahkan(sesi, s.matchedLocation, pertama: s.uri.queryParameters['pertama'] == '1'),
+    routes: [
+      GoRoute(path: '/masuk', builder: (c, s) => const MasukScreen()),
+      StatefulShellRoute.indexedStack(
+        builder: (c, s, shell) => ShellTab(shell: shell),
+        branches: [
+          for (final (path, layar) in [
+            ('/home', const HomeScreen()),
+            ('/promo', const PromoScreen()),
+            ('/keranjang', const KeranjangScreen()),
+            ('/order', const OrderListScreen()),
+            ('/profil', const ProfilScreen()),
+          ])
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: path,
+                  builder: (c, s) => layar,
+                  // Detail order di atas daftar order: go('/order/X') dari Bayar tetap punya tombol kembali.
+                  routes: [
+                    if (path == '/order')
+                      GoRoute(
+                        path: ':id',
+                        parentNavigatorKey: root,
+                        builder: (c, s) => OrderDetailScreen(id: s.pathParameters['id']!),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+        ],
+      ),
+      GoRoute(
+        path: '/katalog',
+        builder: (c, s) {
+          final q = s.uri.queryParameters;
+          return KatalogScreen(mode: q['mode'] == null ? null : Mode.dari(q['mode']!), kategoriId: int.tryParse(q['kategoriId'] ?? ''), q: q['q']);
+        },
+      ),
+      GoRoute(
+        path: '/produk/:id',
+        builder: (c, s) => ProdukScreen(id: int.parse(s.pathParameters['id']!)),
+      ),
+      GoRoute(path: '/voucher', builder: (c, s) => const VoucherScreen()),
+      GoRoute(path: '/checkout', builder: (c, s) => const CheckoutScreen()),
+      GoRoute(
+        path: '/bayar/:orderId',
+        builder: (c, s) => BayarScreen(orderId: s.pathParameters['orderId']!),
+      ),
+      GoRoute(
+        path: '/ulasan/:orderId',
+        builder: (c, s) => UlasanScreen(orderId: s.pathParameters['orderId']!),
+      ),
+      GoRoute(path: '/alamat', builder: (c, s) => const AlamatListScreen()),
+      GoRoute(
+        path: '/alamat/baru',
+        builder: (c, s) => AlamatFormScreen(pertama: s.uri.queryParameters['pertama'] == '1'),
+      ),
+      GoRoute(
+        path: '/alamat/:id',
+        builder: (c, s) => AlamatFormScreen(id: int.parse(s.pathParameters['id']!)),
+      ),
+      GoRoute(path: '/faq', builder: (c, s) => const FaqScreen()),
+    ],
+  );
+}
 
 /// Tab bawah: Home · Promo · Keranjang (badge) · Order · Profil.
 class ShellTab extends StatefulWidget {
