@@ -148,7 +148,10 @@ export const ruteKatalog: FastifyPluginAsync = async (app) => {
     const hari = Array.from({ length: HARI_JADWAL + 1 }, (_, i) => isoTanggal(tambahHari(awalHari(now), i)));
     const tanggal = q.tanggal ?? hari[0];
     if (!hari.includes(tanggal)) throw tolak("Tanggal di luar rentang 7 hari");
-    const slot = await db.slotJadwal.findMany({ where: { hubId: alamat.kecamatan.hubId, tanggal: new Date(`${tanggal}T00:00:00Z`) }, orderBy: { jamMulai: "asc" } });
+    const where = { hubId: alamat.kecamatan.hubId, tanggal: new Date(`${tanggal}T00:00:00Z`) };
+    // Slot bergulir: baris dibuat saat tanggalnya pertama kali diminta (kuota default skema).
+    await db.slotJadwal.createMany({ data: SLOT_JADWAL.map(([jamMulai, jamSelesai]) => ({ ...where, jamMulai, jamSelesai })), skipDuplicates: true });
+    const slot = await db.slotJadwal.findMany({ where, orderBy: { jamMulai: "asc" } });
     const lokal = new Date(`${tanggal}T00:00:00`);
     return {
       hari,

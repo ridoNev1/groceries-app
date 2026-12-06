@@ -151,6 +151,12 @@ describe("Alur belanja ujung ke ujung", () => {
     expect((await db.slotJadwal.findUniqueOrThrow({ where: { id: ok.id } })).terisi).toBe(1);
   });
 
+  test("FC-03: slot bergulir — tanggal tanpa baris seed tetap bisa dipilih", async () => {
+    const p = await pelanggan(app, "081200000025", f.kecamatan.id);
+    const r = (await app.inject({ method: "GET", url: "/api/slot?tanggal=2026-12-02", headers: p })).json();
+    expect(r.slot.every((s: { id: number | null; bisa: boolean }) => s.id !== null && s.bisa)).toBe(true);
+  });
+
   test("BR-38: setelah 21.30 order Instan ditolak", async () => {
     const p = await pelanggan(app, "081200000023", f.kecamatan.id);
     await app.inject({ method: "POST", url: "/api/keranjang", headers: p, payload: { produkId: f.mi.id, modeTab: "INSTAN" } });
