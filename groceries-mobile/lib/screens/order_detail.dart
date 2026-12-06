@@ -204,7 +204,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Column(children: [
-                _baris('Subtotal', rupiah(r.subtotal)),
+                _baris('Subtotal', rupiah(r.subtotal + r.diskonProduk)),
                 if (r.diskonProduk > 0) _baris('Diskon produk', '-${rupiah(r.diskonProduk)}', warna: hijauTeks),
                 _baris('Ongkir', rupiah(r.ongkir)),
                 if (r.potonganVoucher > 0) _baris('Voucher ${o.voucherKode ?? ''}', '-${rupiah(r.potonganVoucher)}', warna: hijauTeks),

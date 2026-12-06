@@ -26,6 +26,13 @@ void main() {
     expect(find.text('Rp10.000'), findsWidgets); // ongkir grup Instan
   });
 
+  testWidgets('ringkasan: subtotal harga normal agar subtotal - diskon + ongkir - voucher = total', (t) async {
+    await buka(t, fxKeranjang);
+    // API: subtotal 77.000 (sudah diskon), diskonProduk 1.000 -> tampil 78.000 lalu -1.000
+    expect(find.text('Rp78.000'), findsOneWidget);
+    expect(find.text('-Rp1.000'), findsOneWidget);
+  });
+
   testWidgets('item bermasalah ditandai, Checkout nonaktif', (t) async {
     await buka(t, fxKeranjang);
     expect(find.text('Stok habis'), findsOneWidget);

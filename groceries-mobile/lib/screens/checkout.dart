@@ -170,7 +170,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Column(children: [
-                  _baris('Subtotal', rupiah(r.subtotal)),
+                  _baris('Subtotal', rupiah(r.subtotal + r.diskonProduk)),
                   if (r.diskonProduk > 0) _baris('Diskon produk', '-${rupiah(r.diskonProduk)}', warna: const Color(0xFF00A844)),
                   _baris('Ongkir', rupiah(r.totalOngkir)),
                   if (r.potonganVoucher > 0) _baris('Voucher ${k.voucher?.kode ?? ''}', '-${rupiah(r.potonganVoucher)}', warna: const Color(0xFF00A844)),

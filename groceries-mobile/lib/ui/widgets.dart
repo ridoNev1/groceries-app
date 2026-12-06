@@ -100,7 +100,12 @@ class HargaProduk extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(rupiah(k.hargaJual), style: TextStyle(fontWeight: FontWeight.w800, fontSize: besar ? 22 : 15)),
+          // Harga tidak boleh patah per karakter di kartu sempit; kecilkan bila perlu.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(rupiah(k.hargaJual), style: TextStyle(fontWeight: FontWeight.w800, fontSize: besar ? 22 : 15)),
+          ),
           if (k.hargaNormal > k.hargaJual)
             Wrap(spacing: 4, children: [
               Text(rupiah(k.hargaNormal), style: const TextStyle(color: abu, fontSize: 12, decoration: TextDecoration.lineThrough)),
