@@ -7,10 +7,9 @@ Sumber kebenaran: PRD, SRS, dan UML di `Paket-Final-Toko-Online-Grocery.zip`.
 |---|---|
 | `groceries-be` | Backend REST + WebSocket (Fastify, Prisma 7, MariaDB, MinIO). Test Jest. Juga `deploy/`, `infra/` (MariaDB + MinIO di `finna-vps`), dan `docs/KEPUTUSAN.md`. |
 | `groceries-web` | Dashboard admin web (React 19 + Vite), design system dari `template-ui` diwarnai hijau. |
+| `groceries-mobile` | Aplikasi pelanggan Flutter (Android), memakai API yang sama. |
 
-Kedua folder berdiri sendiri: `pnpm install` dijalankan di masing-masing folder.
-
-Aplikasi mobile (Flutter) belum dibuat; API pelanggan sudah siap dipakai.
+Setiap folder berdiri sendiri: `pnpm install` / `flutter pub get` dijalankan di masing-masing folder.
 
 ## Produksi
 
@@ -47,6 +46,28 @@ pnpm dev             # http://localhost:5173
 
 Seeder membuat order "hari ini" mundur dari jam saat dijalankan. Jalankan di jam operasional (07.00–22.00) supaya grafik per jam dan papan pemenuhan terisi wajar.
 
+### Aplikasi mobile (`groceries-mobile`)
+
+Base URL API lewat `--dart-define=API_URL=...`; default produksi (`https://grocery.finna-hub.com/api`). WebSocket diturunkan dari URL yang sama.
+
+```powershell
+cd groceries-mobile
+flutter pub get
+flutter test; flutter analyze
+
+# Web (cepat untuk verifikasi) ke API lokal. CORS_ORIGIN di groceries-be/.env harus memuat http://localhost:5180.
+flutter build web --dart-define=API_URL=http://localhost:4000/api
+python -m http.server 5180 --bind 127.0.0.1 -d build/web
+
+# Emulator Android ke API lokal (10.0.2.2 = localhost laptop)
+flutter run -d emulator-5554 --dart-define=API_URL=http://10.0.2.2:4000/api
+
+# APK rilis (ke API produksi). Sekali saja sebelumnya: flutter doctor --android-licenses
+flutter build apk --release   # build/app/outputs/flutter-apk/app-release.apk
+```
+
+Login tanpa layar OTP: app meminta kode lalu langsung memverifikasi dengan `kodeDemo` (lihat `groceries-be/docs/KEPUTUSAN.md`).
+
 ### Akun demo
 
 - Admin: `admin.kemang@demo.id`, `admin.cilandak@demo.id`, `admin@demo.id` (semua hub). Password `demo1234`.
@@ -55,8 +76,9 @@ Seeder membuat order "hari ini" mundur dari jam saat dijalankan. Jalankan di jam
 ## Test
 
 ```powershell
-cd groceries-be;  pnpm test   # 47 unit aturan bisnis + 13 integration (DB grocery_test di VPS)
+cd groceries-be;  pnpm test   # 47 unit aturan bisnis + 15 integration (DB grocery_test di VPS)
 cd groceries-web; pnpm test   # komponen design system + aturan tanpa warna hex
+cd groceries-mobile; flutter test   # format, model, API client, router, layar Masuk/Home/Keranjang/Bayar, realtime
 ```
 
 ## Endpoint utama

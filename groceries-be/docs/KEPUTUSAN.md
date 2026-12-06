@@ -12,6 +12,8 @@ Diambil sendiri selama pengerjaan BE + dashboard, sesuai arahan "putuskan dulu, 
 6. **Voucher: min. belanja dan potongan dihitung dari subtotal item di mode yang berlaku**, bukan seluruh keranjang (penting untuk JADWALHEMAT).
 7. **Hak akses admin.** Admin hub hanya melihat hubnya; `admin@demo.id` (admin pusat) melihat semua hub dan bisa menambah hub.
 
+8. **Mobile: login tanpa OTP (dipilih Rido).** App memanggil `POST /auth/otp` lalu langsung `POST /auth/verifikasi` dengan `kodeDemo` dari respons; nomor baru diminta nama lalu diverifikasi ulang dengan kode yang sama (kode baru otomatis bila lewat 5 menit). Backend tidak diubah dan OTP bisa dihidupkan lagi dengan menampilkan layar kode. Konsekuensi: siapa pun yang tahu nomor HP bisa masuk; diterima untuk demo.
+
 ## Detail yang diputuskan
 
 - Stok: kolom `stok` (fisik) dan `reservasi`. Tersedia = stok âˆ’ reservasi. Reservasi saat order dibuat, stok berkurang saat Lunas (BR-36). Semua lewat `UPDATE ... WHERE stok - reservasi >= qty` sehingga dua pembeli unit terakhir hanya satu yang berhasil (diuji).
@@ -26,9 +28,12 @@ Diambil sendiri selama pengerjaan BE + dashboard, sesuai arahan "putuskan dulu, 
 - Ekspor CSV mengikuti filter yang aktif (pengganti menu Laporan).
 - Design system: token dan komponen `template-ui` disalin ke `groceries-web/src/design-system`; warna diganti hijau dengan kontras AA, ditambah token warna mode (Instan hijau, Same-day biru, Jadwal abu). Komponen yang disesuaikan: StatusBadge (status grocery), AppShell (slot pemilih hub), DataTable (`rowClassName`), Switch (`hideLabel`), BarTrendChart (format angka).
 
+- Mobile: foto produk memakai `Image.network` bawaan Flutter (dengan placeholder saat gagal), bukan `cached_network_image`; cache HTTP bawaan cukup untuk demo dan mengurangi satu dependensi.
+- Mobile: semua angka (subtotal, ongkir, diskon, total) diambil dari server; app tidak menghitung sendiri. Subtotal di rincian ditampilkan sebelum diskon produk supaya baris-barisnya menjumlah ke total.
+- Slot Jadwal dibuat saat tanggalnya pertama kali diminta (`GET /slot`), kuota 20, sehingga tetap tersedia setelah 7 hari sejak seed.
+
 ## Belum dikerjakan
 
-- Aplikasi mobile Flutter (sesuai arahan, belakangan).
 - Push notification FCM (SRS 5.4): OTP demo dikembalikan di respons API, status lewat WebSocket.
 - Midtrans sandbox (Increment 5, opsional).
 - Load test k6 (NFR-01).
