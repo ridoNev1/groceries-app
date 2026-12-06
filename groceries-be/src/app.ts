@@ -30,7 +30,7 @@ export async function buatApp(db: Db, opts: { logger?: boolean } = {}) {
   const app = Fastify({ logger: opts.logger ?? false, trustProxy: true });
   app.decorate("db", db);
 
-  await app.register(cors, { origin: (process.env.CORS_ORIGIN ?? "").split(",").filter(Boolean), credentials: true });
+  await app.register(cors, { origin: (process.env.CORS_ORIGIN ?? "").split(",").filter(Boolean), methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"], credentials: true });
   await app.register(jwt, { secret: process.env.JWT_SECRET! });
   await app.register(multipart, { limits: { fileSize: 3 * 1024 * 1024, files: 5 } });
   await app.register(websocket);

@@ -157,6 +157,12 @@ describe("Alur belanja ujung ke ujung", () => {
     expect(r.slot.every((s: { id: number | null; bisa: boolean }) => s.id !== null && s.bisa)).toBe(true);
   });
 
+  test("CORS: origin yang diizinkan boleh PUT/PATCH/DELETE", async () => {
+    const origin = (process.env.CORS_ORIGIN ?? "").split(",")[0];
+    const r = await app.inject({ method: "OPTIONS", url: "/api/keranjang/voucher", headers: { origin, "access-control-request-method": "PUT" } });
+    expect(r.headers["access-control-allow-methods"]).toMatch(/PUT.*PATCH.*DELETE|PUT,PATCH,DELETE/);
+  });
+
   test("BR-38: setelah 21.30 order Instan ditolak", async () => {
     const p = await pelanggan(app, "081200000023", f.kecamatan.id);
     await app.inject({ method: "POST", url: "/api/keranjang", headers: p, payload: { produkId: f.mi.id, modeTab: "INSTAN" } });
