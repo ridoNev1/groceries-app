@@ -87,7 +87,7 @@ final fxKeranjang = <String, dynamic>{
 
 final fxKeranjangKosong = <String, dynamic>{'alamat': fxKeranjang['alamat'], 'grup': [], 'ringkasan': {...fxKeranjang['ringkasan'], 'subtotal': 0, 'totalBayar': 0}, 'voucher': null, 'jumlahItem': 0, 'adaMasalah': false};
 
-Map<String, dynamic> fxOrderDetail({String status = 'MENUNGGU', String statusKirim = 'DIANTAR', DateTime? batasBayar}) => {
+Map<String, dynamic> fxOrderDetail({String status = 'MENUNGGU_PEMBAYARAN', String statusKirim = 'DIANTAR', DateTime? batasBayar}) => {
       'id': 'GR-20261206-0001',
       'status': status,
       'createdAt': '2026-12-06T06:00:00.000Z',
@@ -102,7 +102,7 @@ Map<String, dynamic> fxOrderDetail({String status = 'MENUNGGU', String statusKir
         'orderId': 'GR-20261206-0001',
         'metode': 'QRIS',
         'jumlah': 92000,
-        'status': status == 'MENUNGGU' ? 'MENUNGGU' : 'LUNAS',
+        'status': status == 'MENUNGGU_PEMBAYARAN' ? 'MENUNGGU' : 'LUNAS',
         'refSimulasi': 'SIM-123',
         'batasBayar': (batasBayar ?? DateTime.utc(2026, 12, 6, 6, 15)).toUtc().toIso8601String(),
         'dibayarAt': null,
