@@ -80,7 +80,6 @@ class _KatalogScreenState extends State<KatalogScreen> {
                     selected: _mode == m,
                     onSelected: (_) {
                       _mode = m;
-                      if (m != null) Deps.of(context).modeAktif.value = m; // tombol + memakai mode ini
                       _muat();
                     },
                   ),

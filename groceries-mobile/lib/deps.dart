@@ -34,3 +34,13 @@ class Deps extends InheritedWidget {
   @override
   bool updateShouldNotify(Deps old) => false;
 }
+
+/// Keluar atau 401: buang state milik akun sebelumnya supaya tidak bocor ke akun berikutnya.
+void bersihkanSaatKeluar(Sesi sesi, KeranjangState keranjang, ValueNotifier<Mode> modeAktif, ValueNotifier<Slot?> slotDipilih) {
+  sesi.addListener(() {
+    if (sesi.token != null) return;
+    keranjang.kosongkan();
+    modeAktif.value = Mode.instan;
+    slotDipilih.value = null;
+  });
+}

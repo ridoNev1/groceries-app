@@ -98,7 +98,11 @@ class _AlamatFormScreenState extends State<AlamatFormScreen> {
   Widget build(BuildContext context) {
     final judul = widget.pertama ? 'Atur alamat pengiriman' : (widget.id == null ? 'Tambah alamat' : 'Ubah alamat');
     return Scaffold(
-      appBar: AppBar(title: Text(judul), automaticallyImplyLeading: !widget.pertama),
+      appBar: AppBar(
+        title: Text(judul),
+        automaticallyImplyLeading: !widget.pertama,
+        actions: [if (widget.pertama) TextButton(onPressed: () => Deps.of(context).sesi.keluar(), child: const Text('Ganti nomor'))],
+      ),
       body: _galat != null
           ? PesanGalat(_galat!, _muat)
           : _kecamatan == null

@@ -17,15 +17,19 @@ Future<void> main() async {
   await initializeDateFormatting('id_ID');
   final sesi = await Sesi.muat();
   final api = ApiClient(baseUrl: apiUrl, sesi: sesi);
+  final keranjang = KeranjangState(api);
+  final modeAktif = ValueNotifier(Mode.instan);
+  final slotDipilih = ValueNotifier<Slot?>(null);
+  bersihkanSaatKeluar(sesi, keranjang, modeAktif, slotDipilih);
   runApp(
     Deps(
       api: api,
       sesi: sesi,
       auth: Auth(api, sesi),
-      keranjang: KeranjangState(api),
+      keranjang: keranjang,
       realtime: Realtime(sesi),
-      modeAktif: ValueNotifier(Mode.instan),
-      slotDipilih: ValueNotifier(null),
+      modeAktif: modeAktif,
+      slotDipilih: slotDipilih,
       child: GroceryApp(sesi: sesi),
     ),
   );

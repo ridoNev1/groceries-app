@@ -25,10 +25,14 @@ class _PemilihSlotState extends State<PemilihSlot> {
   }
 
   Future<void> _muat(String? tanggal) async {
+    final d = Deps.of(context);
     try {
-      final r = await Deps.of(context).api.get('/slot', {'tanggal': ?tanggal});
-      _data = HariSlot.fromJson(r);
+      final r = await d.api.get('/slot', {'tanggal': ?tanggal});
+      final h = _data = HariSlot.fromJson(r);
       _galat = null;
+      final pilih = d.slotDipilih;
+      final p = pilih.value;
+      if (p != null && p.tanggal == h.tanggal && !h.slot.any((s) => s.id == p.id && s.bisa)) pilih.value = null;
     } catch (e) {
       _galat = e;
     }
@@ -45,7 +49,7 @@ class _PemilihSlotState extends State<PemilihSlot> {
   @override
   Widget build(BuildContext context) {
     final pilih = Deps.of(context).slotDipilih;
-    if (_galat != null) return SizedBox(height: 160, child: PesanGalat(_galat!, () => _muat(null)));
+    if (_galat != null) return PesanGalat(_galat!, () => _muat(null));
     if (_data == null) return const Padding(padding: EdgeInsets.all(16), child: LinearProgressIndicator());
     final d = _data!;
     return ValueListenableBuilder(

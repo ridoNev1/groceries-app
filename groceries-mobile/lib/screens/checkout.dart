@@ -78,7 +78,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       });
       d.slotDipilih.value = null;
       d.keranjang.muat().catchError((_) {});
-      if (mounted) context.go('/bayar/${r['id']}');
+      if (mounted) context.pushReplacement('/bayar/${r['id']}');
     } catch (e) {
       if (mounted) {
         pesan(context, e);
@@ -150,7 +150,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         const SizedBox(height: 12),
                         const Padding(padding: EdgeInsets.symmetric(horizontal: 14), child: Text('Pilih slot', style: TextStyle(fontWeight: FontWeight.w700))),
                         const SizedBox(height: 8),
-                        const PemilihSlot(),
+                        PemilihSlot(key: ValueKey(k.alamat?.id)),
                       ],
                     ]),
                   ),
@@ -179,6 +179,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 ]),
               ),
             ),
+            if (k.adaMasalah)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: InkWell(
+                  onTap: () => context.go('/keranjang'),
+                  child: const Text('Ada item bermasalah. Periksa keranjang dulu.', style: TextStyle(color: merah)),
+                ),
+              ),
             if (adaJadwal && d.slotDipilih.value == null)
               const Padding(padding: EdgeInsets.only(top: 12), child: Text('Pilih slot untuk pengiriman Jadwal dulu.', style: TextStyle(color: merah))),
             const SizedBox(height: 16),

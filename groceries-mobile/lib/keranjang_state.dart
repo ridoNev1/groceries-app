@@ -16,6 +16,11 @@ class KeranjangState extends ChangeNotifier {
     notifyListeners();
   }
 
+  void kosongkan() {
+    data = null;
+    notifyListeners();
+  }
+
   Future<void> muat() async => _set(await api.get('/keranjang'));
 
   /// Masuk ke mode tab aktif atau mode tercepat yang tersedia (BR-12): kembalikan mode hasil API.

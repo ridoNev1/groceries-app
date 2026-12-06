@@ -254,7 +254,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
             if (mode == Mode.jadwal) ...[
               const JudulBagian('Pilih jadwal kirim'),
-              const PemilihSlot(),
+              PemilihSlot(key: ValueKey(b.alamat.id)),
             ],
             _kartuInfo(
               Icons.local_shipping_outlined,
