@@ -35,8 +35,8 @@ Sukses = alur lengkap bisa didemokan di HP/emulator: masuk → atur alamat → b
 ## Keputusan
 
 1. **Login tanpa OTP (dipilih Rido).** Backend tidak diubah. App: input no HP → `POST /auth/otp` → langsung `POST /auth/verifikasi` dengan `kodeDemo` dari respons. Bila respons `perluNama`, tampilkan isian nama lalu verifikasi ulang dengan kode yang sama + `nama` (kode tidak dihapus saat `perluNama` dan berlaku 5 menit; bila sudah lewat, minta kode baru otomatis). Satu login = 2–3 request ke `/api/auth/*`, aman di bawah batas nginx 10/menit (+5 burst) per IP. OTP bisa dihidupkan lagi dengan menampilkan layar kode. Konsekuensi: siapa pun yang tahu nomor HP bisa masuk; diterima untuk demo. Dicatat di `docs/KEPUTUSAN.md`.
-2. **Pendekatan app (pilihan saya):** Flutter, satu app di `groceries-mobile`, target Android. Selama pengembangan diverifikasi lewat Flutter web di browser (lebih cepat) pada port tetap `http://localhost:5180` (`flutter run -d web-server --web-port 5180`); origin itu ditambahkan ke `CORS_ORIGIN` di `/opt/grocery/app/.env` (pilihan saya). App Android tidak terkena CORS.
-3. **Paket:** `go_router` (navigasi + tab bawah), `http`, `web_socket_channel`, `shared_preferences` (token), `cached_network_image`, `intl` (Rupiah/tanggal), `google_fonts`. State: `ChangeNotifier` + `ListenableBuilder` bawaan Flutter, tanpa Riverpod/Bloc.
+2. **Pendekatan app (pilihan saya):** Flutter, satu app di `groceries-mobile`, target Android. Selama pengembangan diverifikasi lewat Flutter web di browser (lebih cepat) pada port tetap `http://localhost:5180` (`flutter run -d web-server --web-port 5180`); verifikasi web memakai API lokal (`http://localhost:4000/api`, lewat SSH tunnel ke DB) dengan origin itu di `CORS_ORIGIN` lokal, jadi CORS produksi tidak diubah (pilihan saya, revisi 6 Des). App Android tidak terkena CORS.
+3. **Paket:** `go_router` (navigasi + tab bawah), `http`, `web_socket_channel`, `shared_preferences` (token), `intl` (Rupiah/tanggal), `google_fonts`. State: `ChangeNotifier` + `ListenableBuilder` bawaan Flutter, tanpa Riverpod/Bloc.
 4. **Base URL** lewat `--dart-define=API_URL`, default produksi.
 
 ## Layar
