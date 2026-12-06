@@ -17,4 +17,17 @@ class KeranjangState extends ChangeNotifier {
   }
 
   Future<void> muat() async => _set(await api.get('/keranjang'));
+
+  /// Masuk ke mode tab aktif atau mode tercepat yang tersedia (BR-12): kembalikan mode hasil API.
+  Future<Mode> tambah(int produkId, Mode modeTab, {int jumlah = 1}) async {
+    final r = await api.post('/keranjang', {'produkId': produkId, 'modeTab': modeTab.api, 'jumlah': jumlah});
+    _set(r['keranjang']);
+    return Mode.dari(r['mode']);
+  }
+
+  /// 0 = hapus.
+  Future<void> ubah(int produkId, Mode mode, int jumlah) async =>
+      _set(await api.patch('/keranjang', {'produkId': produkId, 'mode': mode.api, 'jumlah': jumlah}));
+
+  Future<void> pasangVoucher(String? kode) async => _set(await api.put('/keranjang/voucher', {'kode': kode}));
 }

@@ -87,6 +87,7 @@ class _ShellTabState extends State<ShellTab> {
       if (!mounted) return;
       final d = Deps.of(context);
       d.realtime.mulai();
+      d.keranjang.muat().catchError((_) {}); // badge; galat ditampilkan di layar keranjang
     });
   }
 
