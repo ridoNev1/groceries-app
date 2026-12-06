@@ -10,4 +10,11 @@ class KeranjangState extends ChangeNotifier {
 
   KeranjangView? data;
   int get jumlah => data?.jumlahItem ?? 0;
+
+  void _set(Object? j) {
+    data = KeranjangView.fromJson(j as Map<String, dynamic>);
+    notifyListeners();
+  }
+
+  Future<void> muat() async => _set(await api.get('/keranjang'));
 }
