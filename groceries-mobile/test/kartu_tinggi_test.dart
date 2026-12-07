@@ -17,11 +17,8 @@ void main() {
     await t.pump();
   }
 
-  // Jarak teks berat ke baris harga (harga atau tombol +, mana yang lebih tinggi) di kartu tertinggi.
-  double celah(WidgetTester t) {
-    final atas = [t.getRect(find.byType(HargaProduk).first).top, t.getRect(find.byKey(const Key('tambah-1'))).top].reduce((a, b) => a < b ? a : b);
-    return atas - t.getRect(find.text('85 g').first).bottom;
-  }
+  // Jarak nama produk ke badge mode di kartu tertinggi: kecil, bukan ruang kosong besar.
+  double celah(WidgetTester t) => t.getRect(find.text("Instan 30'").first).top - t.getRect(find.text('Indomie Goreng').first).bottom;
 
   testWidgets('rail: kartu setinggi isinya dan sama tinggi', (t) async {
     await pasang(t, RailProduk(produk));
