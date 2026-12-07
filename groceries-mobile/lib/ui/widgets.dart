@@ -222,6 +222,7 @@ class KartuProduk extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(k.nama, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600, height: 1.2)),
                   Text(k.berat, style: const TextStyle(color: abu, fontSize: 12)),
+                  const SizedBox(height: 6),
                   const Spacer(),
                   if (k.barTerjual != null) ...[
                     ClipRRect(
@@ -247,36 +248,46 @@ class KartuProduk extends StatelessWidget {
       );
 }
 
+/// Kartu sebaris setinggi kartu paling tinggi (harga sejajar), tanpa tinggi tetap:
+/// tinggi tetap menyisakan ruang kosong atau overflow saat ukuran font HP diperbesar.
+Widget _barisKartu(List<Widget> kartu) => IntrinsicHeight(
+      child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        for (final (i, k) in kartu.indexed) ...[if (i > 0) const SizedBox(width: 10), k],
+      ]),
+    );
+
 /// Baris kartu horizontal.
 class RailProduk extends StatelessWidget {
   const RailProduk(this.produk, {super.key});
   final List<Kartu> produk;
   @override
-  Widget build(BuildContext context) => SizedBox(
-        height: 310,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          itemCount: produk.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 10),
-          itemBuilder: (_, i) => KartuProduk(produk[i], lebar: 150),
-        ),
+  Widget build(BuildContext context) => SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: _barisKartu([for (final k in produk) KartuProduk(k, lebar: 150)]),
       );
 }
 
-/// Grid 2 kolom di dalam ListView.
+/// Grid kartu (2 kolom di HP) di dalam ListView.
 class GridProduk extends StatelessWidget {
   const GridProduk(this.produk, {super.key, this.padding = const EdgeInsets.symmetric(horizontal: 16)});
   final List<Kartu> produk;
   final EdgeInsets padding;
   @override
-  Widget build(BuildContext context) => GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
+  Widget build(BuildContext context) => Padding(
         padding: padding,
-        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(maxCrossAxisExtent: 220, mainAxisExtent: 310, crossAxisSpacing: 10, mainAxisSpacing: 10),
-        itemCount: produk.length,
-        itemBuilder: (_, i) => KartuProduk(produk[i]),
+        child: LayoutBuilder(builder: (c, box) {
+          final kolom = (box.maxWidth / 230).ceil().clamp(2, 6); // lebar kartu maks ±220
+          return Column(children: [
+            for (var i = 0; i < produk.length; i += kolom)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: _barisKartu([
+                  for (var j = i; j < i + kolom; j++) Expanded(child: j < produk.length ? KartuProduk(produk[j]) : const SizedBox()),
+                ]),
+              ),
+          ]);
+        }),
       );
 }
 
