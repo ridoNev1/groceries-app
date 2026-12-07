@@ -61,6 +61,18 @@ void main() {
     expect(find.text('Tambahkan alamat pengiriman dulu'), findsOneWidget);
     expect(find.text('Coba lagi'), findsOneWidget);
   });
+
+  testWidgets('bar gratis ongkir melayang di atas bottom bar, tidak ikut scroll (mockup 02)', (t) async {
+    final (d, _) = await buatDeps((r) => r.path == '/beranda' ? json(fxBeranda()) : json({'tab': 'untukmu', 'produk': []}));
+    await t.binding.setSurfaceSize(const Size(420, 800));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(bungkus(d, const HomeScreen()));
+    await tunggu(t);
+    final bar = find.text('Belanja Rp80.000 lagi, gratis ongkir!');
+    expect(bar, findsOneWidget);
+    expect(find.descendant(of: find.byType(Scrollable), matching: bar), findsNothing);
+    expect(t.getRect(bar).bottom, greaterThan(800 - 100));
+  });
 }
 
 late Deps _deps;
